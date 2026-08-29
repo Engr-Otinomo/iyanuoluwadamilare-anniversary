@@ -4,9 +4,6 @@ $origDir = Join-Path $PSScriptRoot "..\assets\images\originals"
 $optDir = Join-Path $PSScriptRoot "..\assets\images\optimized"
 $thumbDir = Join-Path $PSScriptRoot "..\assets\images\thumbs"
 
-[System.IO.Directory]::CreateDirectory($optDir) | Out-Null
-[System.IO.Directory]::CreateDirectory($thumbDir) | Out-Null
-
 $jpegCodec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq "image/jpeg" }
 
 function Apply-ExifOrientation {
@@ -25,7 +22,6 @@ function Apply-ExifOrientation {
             7 { $Image.RotateFlip([System.Drawing.RotateFlipType]::Rotate270FlipX) }
             8 { $Image.RotateFlip([System.Drawing.RotateFlipType]::Rotate270FlipNone) }
         }
-        # Remove property after applying physical rotation
         $Image.RemovePropertyItem(0x0112)
     }
 }
@@ -38,6 +34,11 @@ function Save-ResizedImage {
         [int]$MaxHeight,
         [long]$Quality = 85
     )
+
+    $destFolder = Split-Path $DestinationPath -Parent
+    if (-not (Test-Path $destFolder)) {
+        [System.IO.Directory]::CreateDirectory($destFolder) | Out-Null
+    }
 
     $origWidth = $Image.Width
     $origHeight = $Image.Height
@@ -75,13 +76,14 @@ function Save-ResizedImage {
 }
 
 $allFiles = Get-ChildItem -Recurse $origDir -File | Where-Object { $_.Extension -match "\.(jpg|jpeg)$" }
-Write-Host "Found $($allFiles.Count) total images to process with EXIF orientation correction..."
+Write-Host "Found $($allFiles.Count) total images across categories to process..."
 
 $count = 0
 $rotatedCount = 0
 
 foreach ($file in $allFiles) {
     $count++
+    $category = $file.Directory.Name
     $srcImg = [System.Drawing.Image]::FromFile($file.FullName)
     
     $hadExif = $false
@@ -100,14 +102,20 @@ foreach ($file in $allFiles) {
     $cleanName = $file.Name -replace "\.(jpeg|jpg|JPG|JPEG)+$", ""
     $cleanName = $cleanName.ToLower()
 
-    $optPath = Join-Path $optDir ($cleanName + ".jpg")
-    $thumbPath = Join-Path $thumbDir ($cleanName + "_thumb.jpg")
+    # 1. Save in categorized folder
+    $catOptPath = Join-Path (Join-Path $optDir $category) ($cleanName + ".jpg")
+    $catThumbPath = Join-Path (Join-Path $thumbDir $category) ($cleanName + "_thumb.jpg")
+    Save-ResizedImage -Image $srcImg -DestinationPath $catOptPath -MaxWidth 1800 -MaxHeight 1800 -Quality 85
+    Save-ResizedImage -Image $srcImg -DestinationPath $catThumbPath -MaxWidth 600 -MaxHeight 600 -Quality 80
 
-    Save-ResizedImage -Image $srcImg -DestinationPath $optPath -MaxWidth 1800 -MaxHeight 1800 -Quality 85
-    Save-ResizedImage -Image $srcImg -DestinationPath $thumbPath -MaxWidth 600 -MaxHeight 600 -Quality 80
+    # 2. Also save in root optimized & thumbs for direct compatibility
+    $flatOptPath = Join-Path $optDir ($cleanName + ".jpg")
+    $flatThumbPath = Join-Path $thumbDir ($cleanName + "_thumb.jpg")
+    Save-ResizedImage -Image $srcImg -DestinationPath $flatOptPath -MaxWidth 1800 -MaxHeight 1800 -Quality 85
+    Save-ResizedImage -Image $srcImg -DestinationPath $flatThumbPath -MaxWidth 600 -MaxHeight 600 -Quality 80
 
     $srcImg.Dispose()
-    Write-Host "[$count/$($allFiles.Count)] Processed $($file.Name) -> $cleanName.jpg (Rotated: $hadExif)"
+    Write-Host "[$count/$($allFiles.Count)] [$category] $($file.Name) -> $cleanName.jpg (Rotated: $hadExif)"
 }
 
 Write-Host "--- OPTIMIZATION COMPLETE ---"

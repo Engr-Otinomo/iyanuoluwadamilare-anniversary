@@ -41,7 +41,7 @@
 <body>
 
   <!-- ==========================================================================
-       HEADER & NAVIGATION (MOBILE-FIRST)
+       HEADER & NAVIGATION (CLEAN, MINIMAL & SPACIOUS)
        ========================================================================== -->
   <header class="site-header" role="banner">
     <div class="container nav-container">
@@ -49,15 +49,12 @@
         <span class="brand-signature">Iyanuoluwa<span>damilare</span></span>
       </a>
 
-      <!-- Desktop Navigation (Clean & Streamlined) -->
+      <!-- Desktop Navigation: 5 Clean Top-Level Items -->
       <nav class="desktop-nav" aria-label="Main Navigation">
         <ul class="nav-links">
           <li><a href="#story" class="nav-link">Our Story</a></li>
-          <li><a href="#then-now" class="nav-link">Then &amp; Now</a></li>
-          <li><a href="#chapters" class="nav-link">Six Chapters</a></li>
-          <li><a href="#team" class="nav-link">Meet Us</a></li>
+          <li><a href="#then-now" class="nav-link">Journey</a></li>
           <li><a href="#gallery" class="nav-link">Memories</a></li>
-          <li><a href="#motion" class="nav-link">In Motion</a></li>
           <li><a href="#love-letter" class="nav-link">Love Letter</a></li>
           <li><a href="#blessing" class="nav-link">Blessing</a></li>
         </ul>
@@ -108,7 +105,7 @@
          ========================================================================== -->
     <section class="hero-section" id="hero" aria-label="Anniversary Hero">
       <div class="hero-bg-wrapper">
-        <img src="assets/images/optimized/img_0959.jpg" alt="Elijah and Iyanu Wedding Celebration" class="hero-bg-img" fetchpriority="high">
+        <img src="assets/images/optimized/couple/img_1494.jpg" alt="Elijah and Iyanu Wedding Celebration" class="hero-bg-img" fetchpriority="high">
         <div class="hero-overlay"></div>
       </div>
       
@@ -117,8 +114,9 @@
       <div class="container hero-content">
         <div class="signature-badge reveal-on-scroll">6th Wedding Anniversary</div>
         
+        <!-- Controlled intentional wrap: Single line on desktop, 2 intentional lines on mobile -->
         <h1 class="hero-signature reveal-on-scroll delay-1">
-          Iyanuoluwadamilare
+          <span class="hero-name-first">Iyanuoluwa</span><span class="hero-name-second">damilare</span>
         </h1>
         
         <p class="hero-couple reveal-on-scroll delay-2">Elijah + Iyanu</p>
@@ -157,7 +155,7 @@
         <div class="editorial-grid">
           <div class="editorial-frame reveal-left">
             <div class="editorial-img-wrap">
-              <img src="assets/images/optimized/img_0964.jpg" alt="Elijah &amp; Iyanu Wedding Day" class="editorial-img" loading="lazy">
+              <img src="assets/images/optimized/couple/img_1140.jpg" alt="Elijah &amp; Iyanu Wedding Day" class="editorial-img" loading="lazy">
               <span class="editorial-badge">29 August 2020</span>
             </div>
           </div>
@@ -189,7 +187,7 @@
     </section>
 
     <!-- ==========================================================================
-         SECTION 3: THEN & NOW (2020 -> 2026) — ACCURATE DATES & PORTRAIT LAYOUT
+         SECTION 3: THEN & NOW (2020 -> 2026) — AUTHORITATIVE DATES
          ========================================================================== -->
     <section class="then-now-section" id="then-now" aria-labelledby="then-now-heading">
       <div class="container text-center">
@@ -203,7 +201,7 @@
           <!-- 2020 Card (Wedding Photo) -->
           <article class="comparison-card reveal-on-scroll delay-1">
             <div class="comparison-img-box">
-              <img src="assets/images/optimized/img_0980.jpg" alt="Elijah and Iyanu on their wedding day in 2020" loading="lazy">
+              <img src="assets/images/optimized/couple/img_1103.jpg" alt="Elijah and Iyanu on their wedding day in 2020" loading="lazy">
               <span class="year-stamp">2020</span>
             </div>
             <div class="comparison-body">
@@ -215,7 +213,7 @@
           <!-- 2026 Card (Verified 2026 Couple Photo) -->
           <article class="comparison-card reveal-on-scroll delay-2">
             <div class="comparison-img-box">
-              <img src="assets/images/optimized/elijah-iyanu-2026-01.jpg" alt="Elijah and Iyanu celebrating six years together in 2026" loading="lazy">
+              <img src="assets/images/optimized/2026/elijah-iyanu-2026-01.jpg" alt="Elijah and Iyanu celebrating six years together in 2026" loading="lazy">
               <span class="year-stamp">2026</span>
             </div>
             <div class="comparison-body">
@@ -420,7 +418,7 @@
     </section>
 
     <!-- ==========================================================================
-         SECTION 7: MEMORIES (EDITORIAL GALLERY — STRICT COUPLE CURATION)
+         SECTION 7: MEMORIES (BALANCED 18-PHOTO FEATURED GALLERY)
          ========================================================================== -->
     <section class="gallery-section" id="gallery" aria-labelledby="gallery-heading">
       <div class="container">
@@ -428,51 +426,163 @@
           <span class="section-tag">Visual Keepsake</span>
           <h2 class="section-title" id="gallery-heading">Moments That Became Memories</h2>
           <p class="section-subtitle">
-            Some stories are better remembered in pictures.
+            Some stories are better remembered in pictures. A curated collection of moments across six years.
           </p>
+
+          <!-- Interactive Filter Tabs -->
+          <div class="gallery-filter-tabs">
+            <button type="button" class="gallery-filter-btn active" data-filter="all">All Memories (18)</button>
+            <button type="button" class="gallery-filter-btn" data-filter="together">Together (6)</button>
+            <button type="button" class="gallery-filter-btn" data-filter="elijah">Elijah (6)</button>
+            <button type="button" class="gallery-filter-btn" data-filter="iyanu">Iyanu (6)</button>
+          </div>
         </div>
 
         <div class="gallery-grid">
-          <!-- Curated Gallery Items: All featuring Elijah and Iyanu -->
-          <div class="gallery-item reveal-on-scroll" tabindex="0" role="button" aria-label="View photo: Where It Began" data-lightbox-src="assets/images/optimized/img_0975.jpg" data-lightbox-caption="Where It Began — 29 August 2020">
-            <img src="assets/images/thumbs/img_0975_thumb.jpg" alt="Elijah &amp; Iyanu wedding joy" loading="lazy">
+          <!-- TOGETHER (6 Photos) -->
+          <div class="gallery-item reveal-on-scroll" data-category="together" tabindex="0" role="button" aria-label="View photo: Choosing Each Other" data-lightbox-src="assets/images/optimized/couple/img_1098.jpg" data-lightbox-caption="Choosing Each Other — Walking Together in Love">
+            <img src="assets/images/thumbs/couple/img_1098_thumb.jpg" alt="Elijah &amp; Iyanu laughing together" loading="lazy">
             <div class="gallery-item-overlay">
-              <span class="gallery-caption">Where it began</span>
+              <span class="gallery-item-category-tag">Together</span>
+              <span class="gallery-caption">Choosing each other</span>
             </div>
           </div>
 
-          <div class="gallery-item reveal-on-scroll delay-1" tabindex="0" role="button" aria-label="View photo: Still Choosing You" data-lightbox-src="assets/images/optimized/img_1011.jpg" data-lightbox-caption="Still Choosing You Every Single Day">
-            <img src="assets/images/thumbs/img_1011_thumb.jpg" alt="Elijah &amp; Iyanu smiles" loading="lazy">
+          <div class="gallery-item reveal-on-scroll delay-1" data-category="together" tabindex="0" role="button" aria-label="View photo: Faith &amp; Covenant" data-lightbox-src="assets/images/optimized/couple/img_1103.jpg" data-lightbox-caption="Faith, Family &amp; Covenant">
+            <img src="assets/images/thumbs/couple/img_1103_thumb.jpg" alt="Elijah &amp; Iyanu standing in love" loading="lazy">
             <div class="gallery-item-overlay">
-              <span class="gallery-caption">Still choosing you</span>
+              <span class="gallery-item-category-tag">Together</span>
+              <span class="gallery-caption">Faith &amp; covenant</span>
             </div>
           </div>
 
-          <div class="gallery-item reveal-on-scroll delay-2" tabindex="0" role="button" aria-label="View photo: Building Together" data-lightbox-src="assets/images/optimized/img_1028.jpg" data-lightbox-caption="Building Together Shoulder to Shoulder">
-            <img src="assets/images/thumbs/img_1028_thumb.jpg" alt="Elijah &amp; Iyanu building together" loading="lazy">
+          <div class="gallery-item reveal-on-scroll delay-2" data-category="together" tabindex="0" role="button" aria-label="View photo: Growing Together" data-lightbox-src="assets/images/optimized/couple/img_1219.jpg" data-lightbox-caption="Growing Together Through Every Season">
+            <img src="assets/images/thumbs/couple/img_1219_thumb.jpg" alt="Elijah &amp; Iyanu smiling together" loading="lazy">
             <div class="gallery-item-overlay">
-              <span class="gallery-caption">Building together</span>
-            </div>
-          </div>
-
-          <div class="gallery-item reveal-on-scroll" tabindex="0" role="button" aria-label="View photo: Radiant Grace" data-lightbox-src="assets/images/optimized/img_1032.jpg" data-lightbox-caption="Radiant Grace &amp; Joy">
-            <img src="assets/images/thumbs/img_1032_thumb.jpg" alt="Iyanu smiling" loading="lazy">
-            <div class="gallery-item-overlay">
-              <span class="gallery-caption">Radiant grace</span>
-            </div>
-          </div>
-
-          <div class="gallery-item reveal-on-scroll delay-1" tabindex="0" role="button" aria-label="View photo: Growing Together" data-lightbox-src="assets/images/optimized/img_1098.jpg" data-lightbox-caption="Growing Together Through Every Season">
-            <img src="assets/images/thumbs/img_1098_thumb.jpg" alt="Elijah &amp; Iyanu laughing together" loading="lazy">
-            <div class="gallery-item-overlay">
+              <span class="gallery-item-category-tag">Together</span>
               <span class="gallery-caption">Growing together</span>
             </div>
           </div>
 
-          <div class="gallery-item reveal-on-scroll delay-2" tabindex="0" role="button" aria-label="View photo: Faith, Family &amp; Forever" data-lightbox-src="assets/images/optimized/img_1103.jpg" data-lightbox-caption="Faith, Family &amp; Forever">
-            <img src="assets/images/thumbs/img_1103_thumb.jpg" alt="Elijah &amp; Iyanu in faith and love" loading="lazy">
+          <div class="gallery-item reveal-on-scroll" data-category="together" tabindex="0" role="button" aria-label="View photo: Laughter &amp; Friendship" data-lightbox-src="assets/images/optimized/couple/img_1383.jpg" data-lightbox-caption="Laughter, Friendship &amp; Joy">
+            <img src="assets/images/thumbs/couple/img_1383_thumb.jpg" alt="Elijah &amp; Iyanu enjoying a light moment" loading="lazy">
             <div class="gallery-item-overlay">
-              <span class="gallery-caption">Faith, family &amp; forever</span>
+              <span class="gallery-item-category-tag">Together</span>
+              <span class="gallery-caption">Laughter &amp; friendship</span>
+            </div>
+          </div>
+
+          <div class="gallery-item reveal-on-scroll delay-1" data-category="together" tabindex="0" role="button" aria-label="View photo: Building Our Future" data-lightbox-src="assets/images/optimized/couple/img_1407.jpg" data-lightbox-caption="Building Our Future Shoulder to Shoulder">
+            <img src="assets/images/thumbs/couple/img_1407_thumb.jpg" alt="Elijah &amp; Iyanu posing together" loading="lazy">
+            <div class="gallery-item-overlay">
+              <span class="gallery-item-category-tag">Together</span>
+              <span class="gallery-caption">Building our future</span>
+            </div>
+          </div>
+
+          <div class="gallery-item reveal-on-scroll delay-2" data-category="together" tabindex="0" role="button" aria-label="View photo: Six Years of Grace" data-lightbox-src="assets/images/optimized/couple/img_1417.jpg" data-lightbox-caption="Six Years of Grace &amp; Devotion">
+            <img src="assets/images/thumbs/couple/img_1417_thumb.jpg" alt="Elijah &amp; Iyanu together" loading="lazy">
+            <div class="gallery-item-overlay">
+              <span class="gallery-item-category-tag">Together</span>
+              <span class="gallery-caption">Six years of grace</span>
+            </div>
+          </div>
+
+          <!-- ELIJAH (6 Photos) -->
+          <div class="gallery-item reveal-on-scroll" data-category="elijah" tabindex="0" role="button" aria-label="View photo: Elijah Joyful Spirit" data-lightbox-src="assets/images/optimized/elijah/img_0980.jpg" data-lightbox-caption="Elijah • Joyful Spirit">
+            <img src="assets/images/thumbs/elijah/img_0980_thumb.jpg" alt="Elijah portrait on wedding day" loading="lazy">
+            <div class="gallery-item-overlay">
+              <span class="gallery-item-category-tag">Elijah</span>
+              <span class="gallery-caption">Joyful spirit</span>
+            </div>
+          </div>
+
+          <div class="gallery-item reveal-on-scroll delay-1" data-category="elijah" tabindex="0" role="button" aria-label="View photo: Elijah Visionary &amp; Anchor" data-lightbox-src="assets/images/optimized/elijah/img_0981.jpg" data-lightbox-caption="Elijah • Visionary &amp; Anchor">
+            <img src="assets/images/thumbs/elijah/img_0981_thumb.jpg" alt="Elijah smiling portrait" loading="lazy">
+            <div class="gallery-item-overlay">
+              <span class="gallery-item-category-tag">Elijah</span>
+              <span class="gallery-caption">Visionary &amp; anchor</span>
+            </div>
+          </div>
+
+          <div class="gallery-item reveal-on-scroll delay-2" data-category="elijah" tabindex="0" role="button" aria-label="View photo: Elijah Quiet Strength" data-lightbox-src="assets/images/optimized/elijah/img_0989.jpg" data-lightbox-caption="Elijah • Quiet Strength">
+            <img src="assets/images/thumbs/elijah/img_0989_thumb.jpg" alt="Elijah portrait" loading="lazy">
+            <div class="gallery-item-overlay">
+              <span class="gallery-item-category-tag">Elijah</span>
+              <span class="gallery-caption">Quiet strength</span>
+            </div>
+          </div>
+
+          <div class="gallery-item reveal-on-scroll" data-category="elijah" tabindex="0" role="button" aria-label="View photo: Elijah Radiant Smile" data-lightbox-src="assets/images/optimized/elijah/img_1032.jpg" data-lightbox-caption="Elijah • Radiant Smile">
+            <img src="assets/images/thumbs/elijah/img_1032_thumb.jpg" alt="Elijah smiling warmly" loading="lazy">
+            <div class="gallery-item-overlay">
+              <span class="gallery-item-category-tag">Elijah</span>
+              <span class="gallery-caption">Radiant smile</span>
+            </div>
+          </div>
+
+          <div class="gallery-item reveal-on-scroll delay-1" data-category="elijah" tabindex="0" role="button" aria-label="View photo: Elijah Deep Thinker" data-lightbox-src="assets/images/optimized/elijah/img_1257.jpg" data-lightbox-caption="Elijah • The Thinker &amp; Teacher">
+            <img src="assets/images/thumbs/elijah/img_1257_thumb.jpg" alt="Elijah in reflection" loading="lazy">
+            <div class="gallery-item-overlay">
+              <span class="gallery-item-category-tag">Elijah</span>
+              <span class="gallery-caption">The thinker &amp; teacher</span>
+            </div>
+          </div>
+
+          <div class="gallery-item reveal-on-scroll delay-2" data-category="elijah" tabindex="0" role="button" aria-label="View photo: Elijah The Motivator" data-lightbox-src="assets/images/optimized/elijah/img_1300.jpg" data-lightbox-caption="Elijah • The Motivator">
+            <img src="assets/images/thumbs/elijah/img_1300_thumb.jpg" alt="Elijah smiling" loading="lazy">
+            <div class="gallery-item-overlay">
+              <span class="gallery-item-category-tag">Elijah</span>
+              <span class="gallery-caption">The motivator</span>
+            </div>
+          </div>
+
+          <!-- IYANU (6 Photos) -->
+          <div class="gallery-item reveal-on-scroll" data-category="iyanu" tabindex="0" role="button" aria-label="View photo: Iyanu Radiant Grace" data-lightbox-src="assets/images/optimized/iyanu/img_0959.jpg" data-lightbox-caption="Iyanu • Radiant Grace on Wedding Day">
+            <img src="assets/images/thumbs/iyanu/img_0959_thumb.jpg" alt="Iyanu bride portrait" loading="lazy">
+            <div class="gallery-item-overlay">
+              <span class="gallery-item-category-tag">Iyanu</span>
+              <span class="gallery-caption">Radiant grace</span>
+            </div>
+          </div>
+
+          <div class="gallery-item reveal-on-scroll delay-1" data-category="iyanu" tabindex="0" role="button" aria-label="View photo: Iyanu Elegance &amp; Peace" data-lightbox-src="assets/images/optimized/iyanu/img_0964.jpg" data-lightbox-caption="Iyanu • Elegance &amp; Peace">
+            <img src="assets/images/thumbs/iyanu/img_0964_thumb.jpg" alt="Iyanu smiling bride" loading="lazy">
+            <div class="gallery-item-overlay">
+              <span class="gallery-item-category-tag">Iyanu</span>
+              <span class="gallery-caption">Elegance &amp; peace</span>
+            </div>
+          </div>
+
+          <div class="gallery-item reveal-on-scroll delay-2" data-category="iyanu" tabindex="0" role="button" aria-label="View photo: Iyanu The Planner &amp; Heart" data-lightbox-src="assets/images/optimized/iyanu/img_1028.jpg" data-lightbox-caption="Iyanu • The Planner &amp; Heart">
+            <img src="assets/images/thumbs/iyanu/img_1028_thumb.jpg" alt="Iyanu portrait" loading="lazy">
+            <div class="gallery-item-overlay">
+              <span class="gallery-item-category-tag">Iyanu</span>
+              <span class="gallery-caption">The planner &amp; heart</span>
+            </div>
+          </div>
+
+          <div class="gallery-item reveal-on-scroll" data-category="iyanu" tabindex="0" role="button" aria-label="View photo: Iyanu Joyful Spirit" data-lightbox-src="assets/images/optimized/iyanu/img_1029.jpg" data-lightbox-caption="Iyanu • Joyful Spirit">
+            <img src="assets/images/thumbs/iyanu/img_1029_thumb.jpg" alt="Iyanu smiling warmly" loading="lazy">
+            <div class="gallery-item-overlay">
+              <span class="gallery-item-category-tag">Iyanu</span>
+              <span class="gallery-caption">Joyful spirit</span>
+            </div>
+          </div>
+
+          <div class="gallery-item reveal-on-scroll delay-1" data-category="iyanu" tabindex="0" role="button" aria-label="View photo: Iyanu Warmth &amp; Charm" data-lightbox-src="assets/images/optimized/iyanu/img_1031.jpg" data-lightbox-caption="Iyanu • Warmth &amp; Charm">
+            <img src="assets/images/thumbs/iyanu/img_1031_thumb.jpg" alt="Iyanu portrait" loading="lazy">
+            <div class="gallery-item-overlay">
+              <span class="gallery-item-category-tag">Iyanu</span>
+              <span class="gallery-caption">Warmth &amp; charm</span>
+            </div>
+          </div>
+
+          <div class="gallery-item reveal-on-scroll delay-2" data-category="iyanu" tabindex="0" role="button" aria-label="View photo: Iyanu Strength &amp; Harmony" data-lightbox-src="assets/images/optimized/iyanu/img_1040.jpg" data-lightbox-caption="Iyanu • Strength &amp; Harmony">
+            <img src="assets/images/thumbs/iyanu/img_1040_thumb.jpg" alt="Iyanu portrait" loading="lazy">
+            <div class="gallery-item-overlay">
+              <span class="gallery-item-category-tag">Iyanu</span>
+              <span class="gallery-caption">Strength &amp; harmony</span>
             </div>
           </div>
         </div>
@@ -498,7 +608,7 @@
           <div class="motion-slides-container">
             <!-- Slide 1 -->
             <div class="motion-slide active">
-              <img src="assets/images/optimized/img_0959.jpg" alt="Where It Began">
+              <img src="assets/images/optimized/couple/img_1098.jpg" alt="Where It Began">
               <div class="motion-slide-content">
                 <span class="motion-slide-badge">Where It Began • 2020</span>
                 <h3 class="motion-slide-title">Where It Began</h3>
@@ -507,7 +617,7 @@
 
             <!-- Slide 2 -->
             <div class="motion-slide">
-              <img src="assets/images/optimized/img_0981.jpg" alt="The Wedding">
+              <img src="assets/images/optimized/couple/img_1103.jpg" alt="The Wedding">
               <div class="motion-slide-content">
                 <span class="motion-slide-badge">The Wedding</span>
                 <h3 class="motion-slide-title">A Sacred Covenant Built on Christ</h3>
@@ -516,7 +626,7 @@
 
             <!-- Slide 3 -->
             <div class="motion-slide">
-              <img src="assets/images/optimized/img_1098.jpg" alt="Choosing Each Other">
+              <img src="assets/images/optimized/couple/img_1219.jpg" alt="Choosing Each Other">
               <div class="motion-slide-content">
                 <span class="motion-slide-badge">Choosing Each Other</span>
                 <h3 class="motion-slide-title">Choosing Each Other Through Every Season</h3>
@@ -525,7 +635,7 @@
 
             <!-- Slide 4 -->
             <div class="motion-slide">
-              <img src="assets/images/optimized/img_1219.jpg" alt="Growing Together">
+              <img src="assets/images/optimized/couple/img_1383.jpg" alt="Growing Together">
               <div class="motion-slide-content">
                 <span class="motion-slide-badge">Growing Together</span>
                 <h3 class="motion-slide-title">Growing &amp; Supporting Dreams</h3>
@@ -534,7 +644,7 @@
 
             <!-- Slide 5 -->
             <div class="motion-slide">
-              <img src="assets/images/optimized/img_1380.jpg" alt="Laughter &amp; Joy">
+              <img src="assets/images/optimized/couple/img_1417.jpg" alt="Laughter &amp; Joy">
               <div class="motion-slide-content">
                 <span class="motion-slide-badge">Still Choosing You</span>
                 <h3 class="motion-slide-title">Laughter, Grace &amp; Devotion</h3>
@@ -543,7 +653,7 @@
 
             <!-- Slide 6 (Verified 2026) -->
             <div class="motion-slide">
-              <img src="assets/images/optimized/elijah-iyanu-2026-01.jpg" alt="Six Years Later &amp; Forever">
+              <img src="assets/images/optimized/2026/elijah-iyanu-2026-01.jpg" alt="Six Years Later &amp; Forever">
               <div class="motion-slide-content">
                 <span class="motion-slide-badge">Six Years Later • 2026</span>
                 <h3 class="motion-slide-title">Forever Still Ahead</h3>
@@ -753,12 +863,14 @@
          ========================================================================== -->
     <section class="final-moment-section" id="closing" aria-labelledby="closing-heading">
       <div class="final-bg-wrapper">
-        <img src="assets/images/optimized/elijah-iyanu-2026-02.jpg" alt="Elijah and Iyanu in 2026" class="final-bg-img" loading="lazy">
+        <img src="assets/images/optimized/2026/elijah-iyanu-2026-02.jpg" alt="Elijah and Iyanu in 2026" class="final-bg-img" loading="lazy">
         <div class="final-overlay"></div>
       </div>
 
       <div class="container final-content">
-        <h2 class="final-signature reveal-on-scroll" id="closing-heading">Iyanuoluwadamilare</h2>
+        <h2 class="final-signature reveal-on-scroll" id="closing-heading">
+          <span class="hero-name-first">Iyanuoluwa</span><span class="hero-name-second">damilare</span>
+        </h2>
         
         <div class="final-date reveal-on-scroll delay-1">29 • 08 • 2020 → FOREVER</div>
 

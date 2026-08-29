@@ -1,12 +1,12 @@
 /**
  * Main Application Logic
- * Navigation, Scroll Observers, Web Share API, Clipboard Toasts
+ * Navigation, Scroll Observers, Web Share API, Clipboard Toasts, Gallery Filtering
  */
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Sticky Navigation Scroll Effect
   const header = document.querySelector('.site-header');
   const handleScroll = () => {
-    if (window.scrollY > 50) {
+    if (window.scrollY > 40) {
       header.classList.add('scrolled');
     } else {
       header.classList.remove('scrolled');
@@ -39,7 +39,32 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Scroll Reveal Observer
+  // 3. Gallery Category Filter Tabs
+  const filterBtns = document.querySelectorAll('.gallery-filter-btn');
+  const galleryItems = document.querySelectorAll('.gallery-item');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filterValue = btn.getAttribute('data-filter');
+
+      galleryItems.forEach(item => {
+        const itemCategory = item.getAttribute('data-category');
+        if (filterValue === 'all' || itemCategory === filterValue) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      // Notify lightbox about visible items change
+      window.dispatchEvent(new CustomEvent('galleryFilterChanged'));
+    });
+  });
+
+  // 4. Scroll Reveal Observer
   const revealElements = document.querySelectorAll('.reveal-on-scroll, .reveal-left, .reveal-right, .reveal-scale');
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
@@ -49,13 +74,13 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }, {
-    threshold: 0.12,
-    rootMargin: '0px 0px -40px 0px'
+    threshold: 0.1,
+    rootMargin: '0px 0px -30px 0px'
   });
 
   revealElements.forEach(el => revealObserver.observe(el));
 
-  // 4. Toast Notification Utility
+  // 5. Toast Notification Utility
   const toast = document.getElementById('toast-notification');
   let toastTimeout = null;
 
@@ -69,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 3500);
   }
 
-  // 5. Share Functionality (Web Share API with Clipboard Fallback)
+  // 6. Share Functionality (Web Share API with Clipboard Fallback)
   const shareButtons = document.querySelectorAll('[data-action="share"]');
   const shareData = {
     title: 'Iyanuoluwadamilare — Elijah + Iyanu 6th Anniversary',
@@ -117,28 +142,5 @@ document.addEventListener('DOMContentLoaded', () => {
       showToast('Share this link: ' + window.location.href);
     }
     document.body.removeChild(tempInput);
-  }
-
-  // 6. Audio Player Toggle Architecture
-  const audioToggleBtn = document.getElementById('audio-toggle-btn');
-  const bgAudio = document.getElementById('bg-audio');
-
-  if (audioToggleBtn && bgAudio) {
-    audioToggleBtn.addEventListener('click', () => {
-      if (bgAudio.paused) {
-        bgAudio.play().then(() => {
-          audioToggleBtn.classList.add('playing');
-          audioToggleBtn.setAttribute('aria-label', 'Mute background music');
-          showToast('Music playing');
-        }).catch(() => {
-          showToast('Click again to allow audio playback.');
-        });
-      } else {
-        bgAudio.pause();
-        audioToggleBtn.classList.remove('playing');
-        audioToggleBtn.setAttribute('aria-label', 'Play background music');
-        showToast('Music muted');
-      }
-    });
   }
 });

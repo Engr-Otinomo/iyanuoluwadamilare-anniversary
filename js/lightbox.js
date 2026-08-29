@@ -12,17 +12,22 @@
   const closeBtn = modal.querySelector('.lightbox-btn-close');
   const prevBtn = modal.querySelector('.lightbox-btn-prev');
   const nextBtn = modal.querySelector('.lightbox-btn-next');
-  
-  const galleryItems = Array.from(document.querySelectorAll('[data-lightbox-src]'));
-  if (!galleryItems.length) return;
 
+  let visibleItems = [];
   let currentIndex = 0;
   let touchStartX = 0;
   let touchEndX = 0;
   let previousActiveElement = null;
 
-  function openLightbox(index) {
-    currentIndex = index;
+  function refreshVisibleItems() {
+    visibleItems = Array.from(document.querySelectorAll('.gallery-item:not(.hidden)'));
+  }
+
+  function openLightbox(itemElement) {
+    refreshVisibleItems();
+    currentIndex = visibleItems.indexOf(itemElement);
+    if (currentIndex === -1) currentIndex = 0;
+
     previousActiveElement = document.activeElement;
     updateLightbox();
     modal.classList.add('open');
@@ -39,7 +44,8 @@
   }
 
   function updateLightbox() {
-    const item = galleryItems[currentIndex];
+    if (!visibleItems.length) return;
+    const item = visibleItems[currentIndex];
     if (!item) return;
 
     const fullSrc = item.getAttribute('data-lightbox-src');
@@ -48,30 +54,32 @@
     lightboxImg.src = fullSrc;
     lightboxImg.alt = caption;
     lightboxCaption.textContent = caption;
-    lightboxCounter.textContent = `${currentIndex + 1} / ${galleryItems.length}`;
+    lightboxCounter.textContent = `${currentIndex + 1} / ${visibleItems.length}`;
   }
 
   function nextImage() {
-    currentIndex = (currentIndex + 1) % galleryItems.length;
+    if (!visibleItems.length) return;
+    currentIndex = (currentIndex + 1) % visibleItems.length;
     updateLightbox();
   }
 
   function prevImage() {
-    currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
+    if (!visibleItems.length) return;
+    currentIndex = (currentIndex - 1 + visibleItems.length) % visibleItems.length;
     updateLightbox();
   }
 
-  // Bind gallery triggers
-  galleryItems.forEach((item, index) => {
+  // Bind all gallery items
+  document.querySelectorAll('.gallery-item').forEach(item => {
     item.addEventListener('click', (e) => {
       e.preventDefault();
-      openLightbox(index);
+      openLightbox(item);
     });
 
     item.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        openLightbox(index);
+        openLightbox(item);
       }
     });
   });
@@ -120,4 +128,8 @@
       prevImage(); // Swipe Right -> Prev
     }
   }
+
+  window.addEventListener('galleryFilterChanged', () => {
+    refreshVisibleItems();
+  });
 })();
