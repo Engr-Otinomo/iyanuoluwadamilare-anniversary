@@ -1,6 +1,6 @@
 Add-Type -AssemblyName System.Drawing
 
-$sourceDir = Join-Path $PSScriptRoot "..\assets\images\originals"
+$origDir = Join-Path $PSScriptRoot "..\assets\images\originals"
 $optDir = Join-Path $PSScriptRoot "..\assets\images\optimized"
 $thumbDir = Join-Path $PSScriptRoot "..\assets\images\thumbs"
 
@@ -8,6 +8,27 @@ $thumbDir = Join-Path $PSScriptRoot "..\assets\images\thumbs"
 [System.IO.Directory]::CreateDirectory($thumbDir) | Out-Null
 
 $jpegCodec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq "image/jpeg" }
+
+function Apply-ExifOrientation {
+    param([System.Drawing.Image]$Image)
+
+    if ($Image.PropertyIdList -contains 0x0112) {
+        $prop = $Image.GetPropertyItem(0x0112)
+        $orient = [BitConverter]::ToUInt16($prop.Value, 0)
+        switch ($orient) {
+            1 { } # Normal
+            2 { $Image.RotateFlip([System.Drawing.RotateFlipType]::RotateNoneFlipX) }
+            3 { $Image.RotateFlip([System.Drawing.RotateFlipType]::Rotate180FlipNone) }
+            4 { $Image.RotateFlip([System.Drawing.RotateFlipType]::Rotate180FlipX) }
+            5 { $Image.RotateFlip([System.Drawing.RotateFlipType]::Rotate90FlipX) }
+            6 { $Image.RotateFlip([System.Drawing.RotateFlipType]::Rotate90FlipNone) }
+            7 { $Image.RotateFlip([System.Drawing.RotateFlipType]::Rotate270FlipX) }
+            8 { $Image.RotateFlip([System.Drawing.RotateFlipType]::Rotate270FlipNone) }
+        }
+        # Remove property after applying physical rotation
+        $Image.RemovePropertyItem(0x0112)
+    }
+}
 
 function Save-ResizedImage {
     param(
@@ -34,7 +55,7 @@ function Save-ResizedImage {
     }
 
     $destBitmap = New-Object System.Drawing.Bitmap($newWidth, $newHeight, [System.Drawing.Imaging.PixelFormat]::Format24bppRgb)
-    $destBitmap.SetResolution($Image.HorizontalResolution, $Image.VerticalResolution)
+    $destBitmap.SetResolution(72, 72)
 
     $graphics = [System.Drawing.Graphics]::FromImage($destBitmap)
     $graphics.CompositingQuality = [System.Drawing.Drawing2D.CompositingQuality]::HighQuality
@@ -53,25 +74,42 @@ function Save-ResizedImage {
     $encoderParams.Dispose()
 }
 
-$images = Get-ChildItem $sourceDir -Filter "*.JPG"
-Write-Host "Found $($images.Count) original images to process..."
+$allFiles = Get-ChildItem -Recurse $origDir -File | Where-Object { $_.Extension -match "\.(jpg|jpeg)$" }
+Write-Host "Found $($allFiles.Count) total images to process with EXIF orientation correction..."
 
 $count = 0
-foreach ($file in $images) {
+$rotatedCount = 0
+
+foreach ($file in $allFiles) {
     $count++
     $srcImg = [System.Drawing.Image]::FromFile($file.FullName)
     
-    $optPath = Join-Path $optDir ($file.BaseName.ToLower() + ".jpg")
-    $thumbPath = Join-Path $thumbDir ($file.BaseName.ToLower() + "_thumb.jpg")
+    $hadExif = $false
+    if ($srcImg.PropertyIdList -contains 0x0112) {
+        $prop = $srcImg.GetPropertyItem(0x0112)
+        $orient = [BitConverter]::ToUInt16($prop.Value, 0)
+        if ($orient -ne 1) {
+            $hadExif = $true
+            $rotatedCount++
+        }
+    }
 
-    # Optimized version: Max 1800px width/height, 84% quality
-    Save-ResizedImage -Image $srcImg -DestinationPath $optPath -MaxWidth 1800 -MaxHeight 1800 -Quality 84
+    Apply-ExifOrientation -Image $srcImg
 
-    # Thumbnail version: Max 600px width/height, 80% quality
+    # Clean base name (e.g. elijah-iyanu-2026-01.jpeg.jpeg -> elijah-iyanu-2026-01)
+    $cleanName = $file.Name -replace "\.(jpeg|jpg|JPG|JPEG)+$", ""
+    $cleanName = $cleanName.ToLower()
+
+    $optPath = Join-Path $optDir ($cleanName + ".jpg")
+    $thumbPath = Join-Path $thumbDir ($cleanName + "_thumb.jpg")
+
+    Save-ResizedImage -Image $srcImg -DestinationPath $optPath -MaxWidth 1800 -MaxHeight 1800 -Quality 85
     Save-ResizedImage -Image $srcImg -DestinationPath $thumbPath -MaxWidth 600 -MaxHeight 600 -Quality 80
 
     $srcImg.Dispose()
-    Write-Host "[$count/$($images.Count)] Processed $($file.Name) -> $(Split-Path $optPath -Leaf), $(Split-Path $thumbPath -Leaf)"
+    Write-Host "[$count/$($allFiles.Count)] Processed $($file.Name) -> $cleanName.jpg (Rotated: $hadExif)"
 }
 
-Write-Host "Image optimization complete!"
+Write-Host "--- OPTIMIZATION COMPLETE ---"
+Write-Host "Total Processed: $($allFiles.Count)"
+Write-Host "Total EXIF Rotations Applied: $rotatedCount"
