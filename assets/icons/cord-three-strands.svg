@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="cord-icon">
+  <defs>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFF00" />
+      <stop offset="50%" stop-color="#C9A84C" />
+      <stop offset="100%" stop-color="#D4AF37" />
+    </linearGradient>
+    <linearGradient id="goldLight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.3" />
+      <stop offset="50%" stop-color="#FFFF00" stop-opacity="1" />
+      <stop offset="100%" stop-color="#C9A84C" stop-opacity="0.3" />
+    </linearGradient>
+  </defs>
+  <!-- Strand 1: Elijah (Lower Wave) -->
+  <path d="M 10 45 C 40 20, 60 70, 100 40 C 140 10, 160 60, 190 35" stroke="url(#goldGradient)" stroke-width="2.5" stroke-opacity="0.85"/>
+  <!-- Strand 2: Iyanu (Upper Wave) -->
+  <path d="M 10 35 C 40 60, 60 10, 100 40 C 140 70, 160 20, 190 45" stroke="url(#goldGradient)" stroke-width="2.5" stroke-opacity="0.85"/>
+  <!-- Strand 3: Christ (Central Golden Anchor Strand) -->
+  <path d="M 10 40 Q 55 30, 100 40 T 190 40" stroke="#FFFF00" stroke-width="3" filter="drop-shadow(0 0 4px rgba(255,255,0,0.6))"/>
+  <!-- Center Union Node -->
+  <circle cx="100" cy="40" r="4" fill="#FFFF00" filter="drop-shadow(0 0 6px rgba(255,255,0,0.9))"/>
+  <circle cx="100" cy="40" r="8" stroke="url(#goldGradient)" stroke-width="1" stroke-dasharray="2 2" fill="none"/>
+</svg>
