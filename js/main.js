@@ -39,9 +39,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Gallery Category Filter Tabs
+  // 3. Gallery 4-Chapter Filter Tabs
   const filterBtns = document.querySelectorAll('.gallery-filter-btn');
   const galleryItems = document.querySelectorAll('.gallery-item');
+  const chapterHeaders = document.querySelectorAll('.gallery-chapter-header');
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -50,12 +51,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const filterValue = btn.getAttribute('data-filter');
 
+      // Filter gallery items
       galleryItems.forEach(item => {
         const itemCategory = item.getAttribute('data-category');
         if (filterValue === 'all' || itemCategory === filterValue) {
           item.classList.remove('hidden');
         } else {
           item.classList.add('hidden');
+        }
+      });
+
+      // Filter chapter section headers
+      chapterHeaders.forEach(headerEl => {
+        const chapterCategory = headerEl.getAttribute('data-category');
+        if (filterValue === 'all' || chapterCategory === filterValue) {
+          headerEl.classList.remove('hidden');
+        } else {
+          headerEl.classList.add('hidden');
         }
       });
 
