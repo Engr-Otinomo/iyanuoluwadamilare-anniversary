@@ -1383,7 +1383,7 @@ section {
 }
 
 /* ==========================================================================
-   SECTION 9: FROM ELIJAH, WITH LOVE (DIGITAL LOVE LETTER)
+   SECTION 9: FROM OLUWADAMILARE, WITH LOVE (DIGITAL LOVE LETTER)
    ========================================================================== */
 .letter-section {
   background: var(--color-bg-deep);
@@ -1584,7 +1584,7 @@ section {
   border-radius: var(--radius-full);
 }
 
-.strand-dot.elijah { background: var(--color-gold); }
+.strand-dot.elijah, .strand-dot.oluwadamilare { background: var(--color-gold); }
 .strand-dot.iyanu { background: var(--color-gold-light); }
 .strand-dot.christ { background: var(--color-yellow); box-shadow: 0 0 8px var(--color-yellow); }
 

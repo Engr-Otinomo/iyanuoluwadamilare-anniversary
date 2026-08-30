@@ -11,7 +11,7 @@
       <stop offset="100%" stop-color="#C9A84C" stop-opacity="0.3" />
     </linearGradient>
   </defs>
-  <!-- Strand 1: Elijah (Lower Wave) -->
+  <!-- Strand 1: Oluwadamilare (Lower Wave) -->
   <path d="M 10 45 C 40 20, 60 70, 100 40 C 140 10, 160 60, 190 35" stroke="url(#goldGradient)" stroke-width="2.5" stroke-opacity="0.85"/>
   <!-- Strand 2: Iyanu (Upper Wave) -->
   <path d="M 10 35 C 40 60, 60 10, 100 40 C 140 70, 160 20, 190 45" stroke="url(#goldGradient)" stroke-width="2.5" stroke-opacity="0.85"/>

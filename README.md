@@ -1,6 +1,6 @@
-# Iyanuoluwadamilare — 6th Wedding Anniversary Website
+# Iyanuoluwadamilare — 6th Wedding Anniversary Keepsake Website
 
-A cinematic, romantic, and elegant digital keepsake celebrating the 6th wedding anniversary of Elijah and Iyanu (**29 August 2020 — 2026**).
+A cinematic, romantic, and elegant digital keepsake celebrating the 6th wedding anniversary of Oluwadamilare and Iyanu (**29 August 2020 — 2026**).
 
 ## Project Purpose
 This website serves as a digital anniversary gift and keepsake, commemorating six years of love, faith, friendship, and shared purpose. It is designed to be hosted statically on GitHub Pages and shared with family and friends.

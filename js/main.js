@@ -109,8 +109,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // 6. Share Functionality (Web Share API with Clipboard Fallback)
   const shareButtons = document.querySelectorAll('[data-action="share"]');
   const shareData = {
-    title: 'Iyanuoluwadamilare — Elijah + Iyanu 6th Anniversary',
-    text: 'Celebrate six beautiful years of love, faith and becoming with Elijah & Iyanu ❤️',
+    title: 'Iyanuoluwadamilare — Oluwadamilare + Iyanu 6th Anniversary',
+    text: 'Celebrate six beautiful years of love, faith and becoming with Oluwadamilare & Iyanu ❤️',
     url: window.location.href
   };
 
